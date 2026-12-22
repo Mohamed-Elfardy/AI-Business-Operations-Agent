@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Business Operations Agent - Smarter Operations. Greater Growth.</title>
+<meta name="description" content="An AI co-pilot concept for business operations: automate daily workflows, understand business data, and support smarter operational decisions with human approval in the loop.">
+<style>
+:root{
+  --navy:#101536;
+  --navy-2:#1a2150;
+  --purple:#623BFF;
+  --purple-soft:#8f74ff;
+  --lav:#f4f2ff;
+  --lav-2:#ece8ff;
+  --ink:#101536;
+  --body:#4b5070;
+  --line:#e2ddf7;
+  --white:#ffffff;
+  --radius:20px;
+  --radius-sm:14px;
+  --shadow:0 10px 30px rgba(16,21,54,.08);
+  --shadow-lg:0 24px 60px rgba(16,21,54,.14);
+  --max:1180px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--sans);color:var(--body);background:var(--white);
+  font-size:16px;line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.18;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5.4vw,3.5rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800}
+h3{font-size:clamp(1.05rem,2vw,1.2rem);font-weight:700}
+p{margin:0}
+a{color:var(--purple);text-decoration:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:clamp(52px,7vw,96px) 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--purple);background:var(--lav);border:1px solid var(--line);
+  padding:7px 14px;border-radius:999px;margin-bottom:18px;
+}
+.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--body);max-width:62ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.section-head{max-width:760px;margin:0 auto clamp(32px,4vw,48px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:inherit;font-size:.95rem;font-weight:700;line-height:1;
+  padding:15px 24px;border-radius:12px;border:1.5px solid transparent;
+  cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  text-align:center;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 10px 24px rgba(98,59,255,.28)}
+.btn-primary:hover{background:#5330e6}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line);box-shadow:var(--shadow)}
+.btn-ghost:hover{border-color:var(--purple-soft);color:var(--purple)}
+.btn-light{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-light:hover{background:rgba(255,255,255,.2)}
+.btn-solid-light{background:#fff;color:var(--navy)}
+.btn-solid-light:hover{background:var(--lav)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+/* NAV */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.98rem;letter-spacing:-.01em;min-width:0}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--purple),#a08cff);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 14px rgba(98,59,255,.3)}
+.mark svg{width:18px;height:18px}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-links{display:none;align-items:center;gap:26px}
+.nav-links a{color:var(--body);font-size:.9rem;font-weight:600}
+.nav-links a:hover{color:var(--purple)}
+.nav-cta{display:none}
+.burger{
+  display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  width:44px;height:44px;padding:0 10px;border-radius:10px;
+  background:#fff;border:1px solid var(--line);cursor:pointer;flex:0 0 auto;
+}
+.burger i{display:block;height:2px;background:var(--navy);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 20px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 4px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--lav-2)}
+.mobile-menu a:last-of-type{border-bottom:none}
+.mobile-menu .btn{width:100%;margin-top:14px}
+@media(min-width:900px){
+  .nav-links,.nav-cta{display:flex}
+  .burger{display:none}
+  .mobile-menu{display:none !important}
+}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 480px at 88% -10%,rgba(98,59,255,.16),transparent 60%),
+  radial-gradient(700px 420px at 0% 10%,rgba(98,59,255,.08),transparent 65%),
+  var(--white);
+  padding:clamp(44px,6vw,84px) 0 clamp(48px,7vw,96px);
+}
+.hero-grid{display:grid;gap:clamp(32px,5vw,56px);align-items:center}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.02fr 1fr}}
+.hero h1{margin-bottom:18px}
+.hero .lead{margin-bottom:26px;font-size:clamp(1rem,1.9vw,1.16rem)}
+.hero-note{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:.82rem;color:#6b7093}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--purple);flex:0 0 auto}
+
+/* DASHBOARD ILLUSTRATION */
+.dash{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow-lg);padding:16px;position:relative;
+}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--lav-2);margin-bottom:14px}
+.dash-title{font-size:.78rem;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.demo-tag{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7a4dff;background:var(--lav);border:1px solid var(--line);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.dash-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.tile{background:var(--lav);border:1px solid #e7e1ff;border-radius:14px;padding:12px}
+.tile.wide{grid-column:1 / -1}
+.tile-label{font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6b7093;margin-bottom:6px}
+.tile-value{font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.2}
+.tile-sub{font-size:.68rem;color:#7b80a0;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:10px}
+.bars i{flex:1;background:linear-gradient(180deg,#9d86ff,#623BFF);border-radius:5px 5px 3px 3px;opacity:.85}
+.spark{margin-top:10px}
+.spark svg{width:100%;height:46px}
+.ai-tile{background:linear-gradient(135deg,var(--navy),#232a63);border-color:#2c3570}
+.ai-tile .tile-label{color:#a9b0dd}
+.ai-tile .tile-value,.ai-tile .tile-sub{color:#fff}
+.ai-bubble{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;font-size:.72rem;color:#e9e7ff;margin-top:8px}
+.ai-bubble b{color:#fff}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.pill{font-size:.62rem;font-weight:700;color:#5a3fd6;background:#fff;border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+
+/* ICON CARDS */
+.ico{width:44px;height:44px;border-radius:12px;background:var(--lav);display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--line)}
+.ico svg{width:22px;height:22px;stroke:var(--purple);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.problem-card h3{margin-bottom:8px;font-size:1.02rem}
+.problem-card p{font-size:.92rem}
+
+/* SOLUTION FLOW */
+.flow{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.flow{grid-template-columns:repeat(6,1fr);gap:10px}}
+.flow-step{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;
+  position:relative;box-shadow:var(--shadow);
+}
+.flow-step .n{font-size:.66rem;font-weight:800;letter-spacing:.1em;color:var(--purple);text-transform:uppercase}
+.flow-step strong{display:block;color:var(--ink);font-size:.9rem;margin-top:6px;line-height:1.3}
+.flow-step small{display:block;color:#7b80a0;font-size:.75rem;margin-top:5px;line-height:1.4}
+.flow-step.approve{border-color:var(--purple);background:var(--lav)}
+.flow-step.approve .n{color:#4a2fd0}
+@media(min-width:700px){
+  .flow-step::after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:2px;background:var(--line)}
+  .flow-step:last-child::after{display:none}
+}
+.flow-note{margin-top:18px;font-size:.86rem;color:#6b7093;display:flex;gap:10px;align-items:flex-start}
+.flow-note svg{width:18px;height:18px;flex:0 0 auto;stroke:var(--purple);fill:none;stroke-width:1.8;margin-top:2px}
+
+/* FEATURES */
+.feature{display:flex;flex-direction:column;height:100%}
+.feature .badge{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7093;background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:4px 9px;align-self:flex-start;margin-bottom:14px}
+.feature h3{margin-bottom:8px;font-size:1.02rem}
+.feature p{font-size:.9rem}
+
+/* USE CASES */
+.usecase{background:var(--lav);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.usecase h3{font-size:1rem;margin-bottom:6px}
+.usecase p{font-size:.88rem}
+.usecase .tag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5a3fd6;margin-bottom:10px}
+
+/* TECH */
+.tech{background:var(--navy);color:#c9cdf0}
+.tech h2,.tech h3{color:#fff}
+.tech .lead{color:#b7bce4}
+.tech .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#c9bfff}
+.tech-list{display:grid;gap:10px}
+@media(min-width:640px){.tech-list{grid-template-columns:1fr 1fr}}
+.tech-item{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 14px}
+.tech-item svg{width:18px;height:18px;flex:0 0 auto;stroke:#a99bff;fill:none;stroke-width:1.9;margin-top:3px}
+.tech-item b{display:block;color:#fff;font-size:.9rem;font-weight:700}
+.tech-item span{font-size:.78rem;color:#a9aede;line-height:1.5}
+.diagram{margin-top:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
+.diagram-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a9aede;margin-bottom:14px}
+.dlayer{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;text-align:center;font-size:.85rem;font-weight:700;color:#fff}
+.dlayer small{display:block;font-weight:500;font-size:.72rem;color:#a9aede;margin-top:2px}
+.darrow{text-align:center;color:#8f74ff;font-size:.9rem;line-height:1;padding:7px 0}
+
+/* VALUE */
+.value-item{display:flex;gap:14px;align-items:flex-start}
+.value-item .ico{margin-bottom:0;width:38px;height:38px;border-radius:10px}
+.value-item .ico svg{width:19px;height:19px}
+.value-item h3{font-size:.98rem;margin-bottom:4px}
+.value-item p{font-size:.88rem}
+
+/* STATUS / HONESTY */
+.status{background:var(--lav)}
+.status-grid{display:grid;gap:18px}
+@media(min-width:820px){.status-grid{grid-template-columns:repeat(3,1fr)}}
+.status-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.status-card h3{font-size:1rem;margin-bottom:6px}
+.status-card .k{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#6b7093;margin-bottom:12px;display:block}
+.status-card ul{margin:0;padding-left:18px;font-size:.88rem}
+.status-card li{margin-bottom:7px}
+.status-card li:last-child{margin-bottom:0}
+.note{font-size:.8rem;color:#6b7093;margin-top:18px}
+
+/* PRICING */
+.price-card{display:flex;flex-direction:column;height:100%}
+.price-card h3{margin-bottom:6px}
+.price-card .sub{font-size:.85rem;color:#6b7093;margin-bottom:14px}
+.price-card ul{margin:0 0 4px;padding-left:18px;font-size:.88rem}
+.price-card li{margin-bottom:6px}
+
+/* FINAL CTA */
+.final{background:linear-gradient(135deg,var(--navy) 0%,#1c2358 55%,#2a1f66 100%);color:#c9cdf0;text-align:center}
+.final h2{color:#fff;margin-bottom:14px}
+.final p{color:#b7bce4;max-width:60ch;margin:0 auto 26px}
+.final .btns{justify-content:center}
+
+/* FOOTER */
+footer.site{background:#0b0f2a;color:#9aa0c9;padding:44px 0 30px;font-size:.86rem}
+.foot-top{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand{max-width:320px}
+.foot-brand .brand{color:#fff;margin-bottom:8px}
+.foot-brand p{color:#8b91bd;font-size:.84rem}
+.foot-links{display:flex;flex-wrap:wrap;gap:14px 26px}
+.foot-links a{color:#c1c6e8;font-weight:600;font-size:.86rem}
+.foot-links a:hover{color:#fff}
+.foot-bottom{padding-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.78rem;color:#7d83ad}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="AI Business Operations Agent home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </span>
+      <span>AI Business Operations Agent</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#use-cases">Use Cases</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#get-started">Get Started</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#top">Home</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#use-cases">Use Cases</a>
+    <a href="#about">About</a>
+    <a class="btn btn-primary" href="#get-started">Get Started</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Product concept &middot; B2B SaaS</span>
+      <h1>Your AI Co-Pilot for Smarter Business Operations</h1>
+      <p class="lead">Automate daily workflows, understand your business data, and make smarter operational decisions - all through one intelligent AI-powered platform.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#how">Explore the Platform</a>
+        <a class="btn btn-ghost" href="https://github.com/Mohamed-Elfardy/AI-Business-Operations-Agent" target="_blank" rel="noopener">View Project on GitHub</a>
+      </div>
+      <p class="hero-note"><span class="dot" aria-hidden="true"></span> Concept stage: the dashboard below is an illustration, not a live product.</p>
+    </div>
+
+    <div class="dash" role="img" aria-label="Illustrative product dashboard using demo data">
+      <div class="dash-top">
+        <span class="dash-title">Operations Overview</span>
+        <span class="demo-tag">Demo data</span>
+      </div>
+      <div class="dash-grid">
+        <div class="tile">
+          <div class="tile-label">Sales overview</div>
+          <div class="tile-value">EGP 128,400</div>
+          <div class="tile-sub">Demo figure, this month</div>
+          <div class="bars" aria-hidden="true">
+            <i style="height:38%"></i><i style="height:56%"></i><i style="height:44%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:88%"></i><i style="height:70%"></i>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">Customer overview</div>
+          <div class="tile-value">184 active</div>
+          <div class="tile-sub">Demo figure, 12 new this week</div>
+          <div class="spark" aria-hidden="true">
+            <svg viewBox="0 0 120 40" preserveAspectRatio="none"><polyline points="0,30 18,26 36,29 54,18 72,21 90,12 108,15 120,8" fill="none" stroke="#623BFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">Outstanding invoices</div>
+          <div class="tile-value">7 open</div>
+          <div class="tile-sub">Demo figure, 2 overdue</div>
+          <div class="pill-row"><span class="pill">Reminder drafted</span></div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">Business analytics</div>
+          <div class="tile-value">+4 signals</div>
+          <div class="tile-sub">Demo figure, needs review</div>
+          <div class="pill-row"><span class="pill">Margin dip</span><span class="pill">Slow SKU</span></div>
+        </div>
+        <div class="tile wide ai-tile">
+          <div class="tile-label">AI assistant interaction</div>
+          <div class="tile-value">Ask: "Which invoices are overdue?"</div>
+          <div class="ai-bubble">I found <b>2 overdue invoices</b> and drafted a reminder for each. Nothing has been sent - <b>waiting for your approval</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem" style="background:var(--lav)">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">The problem</span>
+      <h2>Running a Business Shouldn't Mean Managing Endless Tasks</h2>
+      <p class="lead">Day-to-day operations are spread across spreadsheets, inboxes, invoices and chat threads. The work gets done, but it costs attention that belongs to growth.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card problem-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h6v6H4zM14 7h6v4h-6zM14 15h6v2h-6zM4 17h6v2H4z"/></svg></div>
+        <h3>Fragmented business information</h3>
+        <p>Sales, customers, invoices and stock live in different tools, so nobody has one clear picture.</p>
+      </div>
+      <div class="card problem-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M20 4v4h-4"/></svg></div>
+        <h3>Repetitive manual work</h3>
+        <p>Updates, reminders, reports and follow-ups are re-done by hand every day.</p>
+      </div>
+      <div class="card problem-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>Delayed business decisions</h3>
+        <p>By the time numbers are gathered and checked, the moment to act has often passed.</p>
+      </div>
+      <div class="card problem-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.2-3.2 7.6-8 9-4.8-1.4-8-4.8-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Trust and control concerns</h3>
+        <p>Owners hesitate to hand work to automation without a clear approval step and a record of what changed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">The idea</span>
+      <h2>One Intelligent Agent. Better Business Operations.</h2>
+      <p class="lead">A request comes in plain language. The agent reads the business data and tools it is allowed to use, works out what should happen, and proposes an action. A person approves it before anything changes.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><span class="n">Step 1</span><strong>User Request</strong><small>A question or a task, asked in normal language.</small></div>
+      <div class="flow-step"><span class="n">Step 2</span><strong>AI Agent</strong><small>Interprets intent and picks the right tools.</small></div>
+      <div class="flow-step"><span class="n">Step 3</span><strong>Business Data &amp; Tools</strong><small>Reads invoices, sales, customers, documents.</small></div>
+      <div class="flow-step"><span class="n">Step 4</span><strong>Analysis</strong><small>Combines the data into a clear finding.</small></div>
+      <div class="flow-step"><span class="n">Step 5</span><strong>Proposed Action</strong><small>Shows exactly what it wants to do.</small></div>
+      <div class="flow-step approve"><span class="n">Step 6</span><strong>Human Approval</strong><small>A person reviews, then approves or rejects.</small></div>
+    </div>
+    <p class="flow-note">
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.2-3.2 7.6-8 9-4.8-1.4-8-4.8-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Human approval is a design requirement, not an optional setting. Nothing is sent, filed or changed on the business's behalf without a person confirming it first.</span>
+    </p>
+  </div>
+</section>
+
+<section id="features" style="background:var(--lav)">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Planned capabilities</span>
+      <h2>What the Agent Is Designed to Do</h2>
+      <p class="lead">These are the capabilities the product is being designed around. They are planned, not shipped - see the status section below for what exists today.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card feature">
+        <span class="badge">Planned</span>
+        <h3>Smart Business Analytics</h3>
+        <p>Answer operational questions from live business data: what sold, what is outstanding, where a number moved and why.</p>
+      </div>
+      <div class="card feature">
+        <span class="badge">Planned</span>
+        <h3>Workflow Automation</h3>
+        <p>Turn repeated routines into steps the agent can prepare and run once a person approves them.</p>
+      </div>
+      <div class="card feature">
+        <span class="badge">Planned</span>
+        <h3>Document Intelligence</h3>
+        <p>Read invoices, purchase orders and contracts, pull out the fields that matter, and flag what looks wrong.</p>
+      </div>
+      <div class="card feature">
+        <span class="badge">Planned</span>
+        <h3>Intelligent Alerts</h3>
+        <p>Surface the changes worth a decision: overdue payments, unusual drops, stock about to run out.</p>
+      </div>
+      <div class="card feature">
+        <span class="badge">Planned</span>
+        <h3>Actionable Insights</h3>
+        <p>Every finding arrives with a proposed next step, the data behind it, and a clear approve or reject choice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">How it works</span>
+      <h2>From a Question to an Approved Action</h2>
+      <p class="lead">Four steps, each one visible to the person using it.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>01 Connect Business Data</h3>
+        <p>Point the agent at the systems it may read: sales, customers, invoices, documents.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>02 Ask in Natural Language</h3>
+        <p>Type the question the way you would ask a colleague. No query language, no dashboard building.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <h3>03 Analyze and Understand</h3>
+        <p>The agent reads the connected data, checks the figures and explains what it found.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></div>
+        <h3>04 Review and Execute</h3>
+        <p>You see the proposed action, approve it, and the agent carries it out and reports back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="use-cases" style="background:var(--lav)">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Use cases</span>
+      <h2>Where This Could Fit</h2>
+      <p class="lead">Potential applications the concept is designed for. These are illustrations of fit, not validated deployments.</p>
+    </div>
+    <div class="grid g4">
+      <div class="usecase">
+        <span class="tag">Potential application</span>
+        <h3>Retail &amp; Distribution</h3>
+        <p>Watch stock levels and slow-moving items, chase supplier paperwork, and summarise daily sales without building reports by hand.</p>
+      </div>
+      <div class="usecase">
+        <span class="tag">Potential application</span>
+        <h3>Accounting &amp; Finance</h3>
+        <p>Track outstanding invoices, draft reminders, reconcile entries and flag documents that need a closer look.</p>
+      </div>
+      <div class="usecase">
+        <span class="tag">Potential application</span>
+        <h3>Real Estate</h3>
+        <p>Keep listings, tenants and payments in one view, and prepare routine follow-ups for approval.</p>
+      </div>
+      <div class="usecase">
+        <span class="tag">Potential application</span>
+        <h3>Professional Services</h3>
+        <p>Track engagements, deadlines and billing, and turn scattered project notes into a clear status picture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="tech">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Technical vision</span>
+      <h2>Built on an Intelligent AI Architecture</h2>
+      <p class="lead">How the pieces are intended to fit together. This describes the architecture the project is aiming at, not a running system.</p>
+    </div>
+    <div class="tech-list">
+      <div class="tech-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg><div><b>LLM-powered reasoning</b><span>Understands the request and decides which step comes next.</span></div></div>
+      <div class="tech-item"><svg viewBox="0 0 24 24"><path d="M4 7h6v6H4zM14 11h6v6h-6z"/><path d="M10 10l4 4"/></svg><div><b>AI agents and tool calling</b><span>Specialised agents call business tools through defined interfaces.</span></div></div>
+      <div class="tech-item"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><div><b>Retrieval-augmented generation</b><span>Answers grounded in the business's own documents and records.</span></div></div>
+      <div class="tech-item"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><div><b>Workflow orchestration</b><span>Multi-step routines run in order, with state kept between steps.</span></div></div>
+      <div class="tech-item"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 8v10h16V8"/><path d="M9 4v4M15 4v4"/></svg><div><b>Business data integration</b><span>Connectors to the systems a business already runs on.</span></div></div>
+      <div class="tech-item"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M17 8h4M17 12h4"/></svg><div><b>Role-based access control</b><span>Each person sees and can approve only what their role allows.</span></div></div>
+      <div class="tech-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.2-3.2 7.6-8 9-4.8-1.4-8-4.8-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Human-in-the-loop approval</b><span>Actions wait for a person's decision before they take effect.</span></div></div>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Conceptual architecture</div>
+      <div class="dlayer">User Interface<small>Chat, dashboards, approvals</small></div>
+      <div class="darrow" aria-hidden="true">&#8595;</div>
+      <div class="dlayer">AI Orchestration Layer<small>Reasoning, planning, routing</small></div>
+      <div class="darrow" aria-hidden="true">&#8595;</div>
+      <div class="dlayer">Specialized AI Agents<small>Analytics, documents, alerts, workflows</small></div>
+      <div class="darrow" aria-hidden="true">&#8595;</div>
+      <div class="dlayer">Business Tools &amp; Data Sources<small>Sales, invoicing, CRM, documents</small></div>
+      <div class="darrow" aria-hidden="true">&#8595;</div>
+      <div class="dlayer">Controlled Workflow Execution<small>Approved actions only, with a record</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="value">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Business value</span>
+      <h2>Technology That Creates Real Business Value</h2>
+      <p class="lead">What the product is meant to change for a business - stated as outcomes to aim for, with no invented figures attached.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card value-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20V6"/><path d="M6 12l6-6 6 6"/></svg></div><div><h3>Reduce manual work</h3><p>Move routine data entry, reminders and reporting off people's desks.</p></div></div>
+      <div class="card value-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div><div><h3>Improve operational visibility</h3><p>One place to see what is happening across sales, cash and customers.</p></div></div>
+      <div class="card value-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><h3>Make data easier to understand</h3><p>Plain-language answers instead of raw exports and pivot tables.</p></div></div>
+      <div class="card value-item"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><h3>Support faster decisions</h3><p>Findings arrive with the next step already drafted for review.</p></div></div>
+      <div class="card value-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18h6v-4H4zM14 18h6V8h-6zM10 16h4"/><path d="M7 14V9h7"/></svg></div><div><h3>Scalable automation foundation</h3><p>Start with one workflow, then add more without rebuilding the setup.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="status">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Status</span>
+      <h2>What Exists Today</h2>
+      <p class="lead">Kept separate on purpose, so nothing here reads as a shipped product when it is not.</p>
+    </div>
+    <div class="status-grid">
+      <div class="status-card">
+        <span class="k">Product vision</span>
+        <h3>What this page describes</h3>
+        <ul>
+          <li>An AI operations co-pilot for small and mid-sized businesses</li>
+          <li>Natural-language requests answered from real business data</li>
+          <li>Every action proposed first, then approved by a person</li>
+          <li>Built as a B2B SaaS product</li>
+        </ul>
+      </div>
+      <div class="status-card">
+        <span class="k">Implemented features</span>
+        <h3>What is actually built</h3>
+        <ul>
+          <li>This static landing page, and the public repository behind it</li>
+          <li>The React/Vite application under <code>frontend/</code> is future work and is not built yet</li>
+          <li>No backend, no data connectors, no agent runtime in the repo today</li>
+        </ul>
+      </div>
+      <div class="status-card">
+        <span class="k">Roadmap</span>
+        <h3>What comes next</h3>
+        <ul>
+          <li>Product shell and request interface</li>
+          <li>First data connectors and a read-only analytics agent</li>
+          <li>Approval flow with an action log</li>
+          <li>Document intelligence, then alerting</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note center">No customer logos, testimonials, ratings or performance percentages appear on this page because none exist yet. The dashboard at the top is an illustration built from demo figures, labelled as such.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Proposed business model</span>
+      <h2>How It Would Be Priced</h2>
+      <p class="lead">A proposed model only. No plans are on sale, and no prices have been set.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card price-card">
+        <h3>Monthly SaaS subscription</h3>
+        <p class="sub">Tiered by business size and usage</p>
+        <ul>
+          <li>Price scales with the number of users and connected data sources</li>
+          <li>Usage limits on requests and automated runs</li>
+          <li>Annual option for smaller teams</li>
+        </ul>
+      </div>
+      <div class="card price-card">
+        <h3>Premium integrations</h3>
+        <p class="sub">For systems beyond the standard connectors</p>
+        <ul>
+          <li>Custom connectors to an existing ERP or accounting system</li>
+          <li>Additional document workflows</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+      <div class="card price-card">
+        <h3>Enterprise onboarding</h3>
+        <p class="sub">Optional service</p>
+        <ul>
+          <li>Data mapping and setup with the business's own systems</li>
+          <li>Role and approval policy configuration</li>
+          <li>Team training</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="get-started" class="final">
+  <div class="wrap">
+    <h2>Ready for a Smarter Way to Run Your Business?</h2>
+    <p>Discover how intelligent automation can reshape everyday business operations.</p>
+    <div class="btns">
+      <a class="btn btn-solid-light" href="#how">Explore the Project</a>
+      <a class="btn btn-light" href="https://github.com/Mohamed-Elfardy/AI-Business-Operations-Agent" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg>
+          </span>
+          <span>AI Business Operations Agent</span>
+        </div>
+        <p>Smarter Operations. Greater Growth.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/Mohamed-Elfardy/AI-Business-Operations-Agent" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 AI Business Operations Agent</span>
+      <span>Concept landing page. Product features described here are planned, not shipped.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mobileMenu');
+  if(!burger||!menu)return;
+  burger.addEventListener('click',function(){
+    var open=burger.getAttribute('aria-expanded')==='true';
+    burger.setAttribute('aria-expanded',open?'false':'true');
+    burger.setAttribute('aria-label',open?'Open menu':'Close menu');
+    menu.classList.toggle('open',!open);
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Open menu');
+      menu.classList.remove('open');
+    }
+  });
+})();
+</script>
+</body>
+</html>
